@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phú Linh Coffee - Cà Phê Rang Xay & Đặc Sản Quy Nhơn</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#bfa094',
+                            600: '#a18072',
+                            700: '#846358',
+                            800: '#4a2c2a',
+                            900: '#2c1810',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn và hiệu ứng chuyển trang mượt mà */
+        html {
+            scroll-behavior: smooth;
+        }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active {
+            color: #d97706;
+            font-weight: 600;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #d97706;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-coffee-50 text-coffee-900 font-sans flex flex-col min-h-screen antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- ==================== THANH ĐIỀU HƯỚNG (NAVBAR) ==================== -->
+    <header class="sticky top-0 z-40 bg-coffee-900/95 backdrop-blur-md text-coffee-50 shadow-lg border-b border-coffee-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Thương Hiệu -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-coffee-900 shadow-md">
+                        <i class="fa-solid fa-mug-hot text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white block leading-none">Phú Linh Coffee</span>
+                        <span class="text-[11px] text-coffee-300 tracking-widest uppercase">Tinh Hoa Phố Biển Quy Nhơn</span>
+                    </div>
+                </div>
+
+                <!-- Menu Desktop (5 Trang theo yêu cầu) -->
+                <nav class="hidden md:flex items-center space-x-7">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-link active text-sm uppercase tracking-wider hover:text-gold-400 transition py-2">
+                        Trang chủ
+                    </button>
+                    <button onclick="navigateTo('about')" id="nav-about" class="nav-link text-sm uppercase tracking-wider hover:text-gold-400 transition py-2">
+                        Giới thiệu
+                    </button>
+                    <button onclick="navigateTo('products')" id="nav-products" class="nav-link text-sm uppercase tracking-wider hover:text-gold-400 transition py-2">
+                        Sản phẩm
+                    </button>
+                    <button onclick="navigateTo('cart')" id="nav-cart" class="nav-link text-sm uppercase tracking-wider hover:text-gold-400 transition py-2 flex items-center gap-1.5">
+                        <span>Đặt hàng</span>
+                        <span id="nav-cart-badge" class="bg-gold-500 text-coffee-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                    <button onclick="navigateTo('checkout')" id="nav-checkout" class="nav-link text-sm uppercase tracking-wider hover:text-gold-400 transition py-2">
+                        Thanh toán
+                    </button>
+                </nav>
+
+                <!-- Nút Giỏ hàng nhanh & Mobile Menu Toggle -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="navigateTo('cart')" class="relative p-2.5 rounded-full bg-coffee-800 hover:bg-coffee-700 text-gold-400 transition" title="Xem giỏ hàng">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="mobile-cart-badge" class="absolute -top-1 -right-1 bg-gold-500 text-coffee-900 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg bg-coffee-800 text-coffee-100 hover:bg-coffee-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-coffee-900 border-t border-coffee-800 px-4 pt-2 pb-5 space-y-2 shadow-xl">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-base font-medium hover:bg-coffee-800 text-coffee-100">
+                <i class="fa-solid fa-house w-6 text-gold-400"></i> Trang chủ
+            </button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-base font-medium hover:bg-coffee-800 text-coffee-100">
+                <i class="fa-solid fa-book-open w-6 text-gold-400"></i> Giới thiệu
+            </button>
+            <button onclick="navigateTo('products'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-base font-medium hover:bg-coffee-800 text-coffee-100">
+                <i class="fa-solid fa-mug-saucer w-6 text-gold-400"></i> Sản phẩm (16 món)
+            </button>
+            <button onclick="navigateTo('cart'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-base font-medium hover:bg-coffee-800 text-coffee-100">
+                <i class="fa-solid fa-cart-shopping w-6 text-gold-400"></i> Trang đặt hàng
+            </button>
+            <button onclick="navigateTo('checkout'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-base font-medium hover:bg-coffee-800 text-coffee-100">
+                <i class="fa-solid fa-credit-card w-6 text-gold-400"></i> Trang thanh toán
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH (5 TRANG SPA) ==================== -->
+    <main class="flex-grow">
+
+        <!-- 1. TRANG CHỦ (HOME) -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Banner -->
+            <div class="relative bg-coffee-900 text-white overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1920&q=80" 
+                         onerror="this.src='https://placehold.co/1920x800/2c1810/d97706?text=Phu+Linh+Coffee+Quy+Nhon'"
+                         alt="Cà phê rang xay nguyên chất" class="w-full h-full object-cover opacity-35">
+                    <div class="absolute inset-0 bg-gradient-to-r from-coffee-900 via-coffee-900/80 to-transparent"></div>
+                </div>
+                
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32">
+                    <div class="max-w-2xl">
+                        <span class="inline-block py-1.5 px-4 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-5">
+                            <i class="fa-solid fa-award mr-1.5"></i> 100% Hạt Cà Phê Nguyên Chất Tây Nguyên & Xứ Nẫu
+                        </span>
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                            Đánh Thức Mọi Giác Quan Cùng <span class="text-gold-400">Phú Linh Coffee</span>
+                        </h1>
+                        <p class="text-coffee-200 text-base sm:text-lg leading-relaxed mb-8">
+                            Sự kết hợp hoàn hảo giữa nghệ thuật rang mộc truyền thống tại phố biển Quy Nhơn và nguồn hạt Arabica, Robusta tuyển chọn khắt khe, mang đến hương vị đậm đà khó quên.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="navigateTo('products')" class="px-7 py-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-coffee-900 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                                <span>Khám Phá Sản Phẩm</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="navigateTo('about')" class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm sm:text-base transition">
+                                Câu Chuyện Thương Hiệu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cam Kết Chất Lượng -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-coffee-100 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-coffee-100 text-gold-600 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-coffee-900 mb-1">100% Hạt Nguyên Chất</h3>
+                            <p class="text-sm text-coffee-700 leading-relaxed">Không pha trộn bắp đậu, không hương liệu hóa học, giữ trọn vị mộc tự nhiên.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-coffee-100 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-coffee-100 text-gold-600 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-fire-burner"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-coffee-900 mb-1">Rang Mới Mỗi Ngày</h3>
+                            <p class="text-sm text-coffee-700 leading-relaxed">Công nghệ rang Hot-Air hiện đại tại xưởng Quy Nhơn đảm bảo độ tươi mới tối đa.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-coffee-100 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-coffee-100 text-gold-600 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-coffee-900 mb-1">Giao Hàng Toàn Quốc</h3>
+                            <p class="text-sm text-coffee-700 leading-relaxed">Đóng gói van một chiều chuyên dụng, miễn phí vận chuyển cho đơn từ 500.000đ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh Mục Nổi Bật -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-gold-600 font-semibold text-sm uppercase tracking-wider">Bộ Sưu Tập Hương Vị</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-900 mt-2">Danh Mục Sản Phẩm Nổi Bật</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Danh mục 1 -->
+                    <div onclick="filterAndGoProducts('hat-rang-xay')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition border border-coffee-100">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x500/4a2c2a/ffffff?text=Ca+Phe+Hat+Rang+Xay'"
+                                 alt="Cà phê Hạt Rang Xay" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-coffee-900/80 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 left-4 text-white font-serif text-xl font-bold">Cà Phê Hạt Rang Xay</span>
+                        </div>
+                        <div class="p-5 flex justify-between items-center">
+                            <span class="text-sm text-coffee-700">6 dòng sản phẩm tuyển chọn</span>
+                            <span class="text-gold-600 font-semibold text-sm group-hover:translate-x-1 transition">Xem ngay <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                    <!-- Danh mục 2 -->
+                    <div onclick="filterAndGoProducts('phin-truyen-thong')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition border border-coffee-100">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x500/4a2c2a/ffffff?text=Ca+Phe+Phin+Truyen+Thong'"
+                                 alt="Cà phê Phin Truyền Thống" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-coffee-900/80 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 left-4 text-white font-serif text-xl font-bold">Cà Phê Phin Truyền Thống</span>
+                        </div>
+                        <div class="p-5 flex justify-between items-center">
+                            <span class="text-sm text-coffee-700">5 dòng Gu Việt đậm đà</span>
+                            <span class="text-gold-600 font-semibold text-sm group-hover:translate-x-1 transition">Xem ngay <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                    <!-- Danh mục 3 -->
+                    <div onclick="filterAndGoProducts('tra-dac-san')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition border border-coffee-100">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x500/4a2c2a/ffffff?text=Tra+Va+Dac+San+Quy+Nhon'"
+                                 alt="Trà & Đặc Sản Quy Nhơn" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-coffee-900/80 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 left-4 text-white font-serif text-xl font-bold">Trà & Đặc Sản Kèm Theo</span>
+                        </div>
+                        <div class="p-5 flex justify-between items-center">
+                            <span class="text-sm text-coffee-700">5 đặc sản Bình Định - Quy Nhơn</span>
+                            <span class="text-gold-600 font-semibold text-sm group-hover:translate-x-1 transition">Xem ngay <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sản Phẩm Bán Chạy (Featured Products) -->
+            <div class="bg-coffee-100/70 py-16 border-t border-coffee-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+                        <div>
+                            <span class="text-gold-600 font-semibold text-sm uppercase tracking-wider">Được Yêu Thích Nhất</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-900 mt-1">Sản Phẩm Bán Chạy</h2>
+                        </div>
+                        <button onclick="navigateTo('products')" class="text-coffee-800 hover:text-gold-600 font-semibold text-sm flex items-center gap-2 bg-white px-5 py-2.5 rounded-xl shadow-sm border border-coffee-200 transition">
+                            <span>Xem tất cả 16 sản phẩm</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <!-- Grid sản phẩm nổi bật render từ JS -->
+                    <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TRANG GIỚI THIỆU (ABOUT) -->
+        <section id="page-about" class="page-section">
+            <div class="bg-coffee-900 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="text-gold-400 text-sm font-semibold uppercase tracking-widest">Về Chúng Tôi</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-bold mt-2 mb-4">Câu Chuyện Phú Linh Coffee</h1>
+                    <p class="text-coffee-200 max-w-2xl mx-auto text-base sm:text-lg">
+                        Hành trình mang hương vị cà phê nguyên bản từ đại ngàn Tây Nguyên hòa quyện cùng nét phóng khoáng, mến khách của vùng đất võ Quy Nhơn - Bình Định.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                    <div class="rounded-2xl overflow-hidden shadow-xl border border-coffee-200">
+                        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1000&q=80" 
+                             onerror="this.src='https://placehold.co/1000x700/4a2c2a/d97706?text=Xuong+Rang+Phu+Linh'"
+                             alt="Xưởng rang xay Phú Linh Coffee" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="space-y-6">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-coffee-200 text-coffee-900 text-xs font-bold uppercase">Khởi Nguồn Đam Mê</span>
+                        <h2 class="font-serif text-3xl font-bold text-coffee-900">Gìn Giữ Tinh Hoa Hạt Cà Phê Việt</h2>
+                        <p class="text-coffee-800 leading-relaxed">
+                            Được thành lập tại thành phố biển Quy Nhơn, <strong>Phú Linh Coffee</strong> ra đời với khát vọng thay đổi thói quen thưởng thức cà phê truyền thống: chuyển từ cà phê tẩm ướp sang cà phê rang mộc 100% nguyên chất, tốt cho sức khỏe nhưng vẫn giữ trọn độ đậm đà, hậu ngọt sâu lắng mà người Việt yêu thích.
+                        </p>
+                        <p class="text-coffee-800 leading-relaxed">
+                            Chúng tôi trực tiếp liên kết với các nông trại cà phê bền vững tại Gia Lai, Đắk Lắk và Cầu Đất (Lâm Đồng), thu hái trái chín 95% và chế biến theo quy trình Honey, Natural chuẩn mực. Bên cạnh đó, Phú Linh còn kết hợp giới thiệu các thức quà đặc sản trứ danh của Bình Định như Bánh ít lá gai, Tré rơm, Trà sâm dứa để trọn vẹn trải nghiệm thưởng trà - nhâm nhi cà phê.
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-coffee-200">
+                            <div>
+                                <span class="block font-serif text-3xl font-bold text-gold-600">100%</span>
+                                <span class="text-xs text-coffee-700 font-medium">Cà phê rang mộc</span>
+                            </div>
+                            <div>
+                                <span class="block font-serif text-3xl font-bold text-gold-600">95%+</span>
+                                <span class="text-xs text-coffee-700 font-medium">Tỷ lệ trái chín</span>
+                            </div>
+                            <div>
+                                <span class="block font-serif text-3xl font-bold text-gold-600">5.000+</span>
+                                <span class="text-xs text-coffee-700 font-medium">Khách hàng tin dùng</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sứ mệnh - Tầm nhìn - Giá trị cốt lõi -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-md border border-coffee-100">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500 text-coffee-900 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-coffee-900 mb-3">Sứ Mệnh</h3>
+                        <p class="text-sm text-coffee-700 leading-relaxed">
+                            Cung cấp những sản phẩm cà phê sạch, minh bạch nguồn gốc và đặc sản địa phương chất lượng cao, góp phần nâng cao sức khỏe cộng đồng và gia tăng giá trị nông sản Việt.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-md border border-coffee-100">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500 text-coffee-900 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-coffee-900 mb-3">Tầm Nhìn</h3>
+                        <p class="text-sm text-coffee-700 leading-relaxed">
+                            Trở thành thương hiệu cà phê rang xay và quà tặng đặc sản Quy Nhơn uy tín hàng đầu khu vực miền Trung, đưa hương vị phố biển vươn xa trên bản đồ ẩm thực.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-md border border-coffee-100">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500 text-coffee-900 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-coffee-900 mb-3">Giá Trị Cốt Lõi</h3>
+                        <p class="text-sm text-coffee-700 leading-relaxed">
+                            <strong>Tận Tâm - Trung Thực - Sáng Tạo - Bền Vững.</strong> Mỗi gói cà phê trao tay khách hàng là lời cam kết danh dự về chất lượng và sự tử tế trong từng công đoạn.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TRANG SẢN PHẨM (PRODUCTS - 3 DANH MỤC, 16 SẢN PHẨM) -->
+        <section id="page-products" class="page-section">
+            <div class="bg-coffee-900 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold mb-2">Danh Mục Sản Phẩm</h1>
+                    <p class="text-coffee-200 text-sm sm:text-base">Khám phá 16 sản phẩm cà phê rang xay nguyên chất và đặc sản Quy Nhơn tuyển chọn</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <!-- Thanh Bộ Lọc Danh Mục & Tìm Kiếm -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-coffee-200 mb-8 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+                    <!-- Nút lọc danh mục -->
+                    <div class="flex flex-wrap gap-2" id="category-filters">
+                        <button onclick="filterProducts('all')" data-cat="all" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-semibold bg-coffee-900 text-white transition">
+                            Tất cả (16)
+                        </button>
+                        <button onclick="filterProducts('hat-rang-xay')" data-cat="hat-rang-xay" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-coffee-100 text-coffee-800 hover:bg-coffee-200 transition">
+                            Cà phê Hạt Rang Xay (6)
+                        </button>
+                        <button onclick="filterProducts('phin-truyen-thong')" data-cat="phin-truyen-thong" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-coffee-100 text-coffee-800 hover:bg-coffee-200 transition">
+                            Cà phê Phin Truyền Thống (5)
+                        </button>
+                        <button onclick="filterProducts('tra-dac-san')" data-cat="tra-dac-san" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-coffee-100 text-coffee-800 hover:bg-coffee-200 transition">
+                            Trà & Đặc Sản Kèm Theo (5)
+                        </button>
+                    </div>
+
+                    <!-- Ô tìm kiếm nhanh -->
+                    <div class="relative w-full lg:w-72">
+                        <input type="text" id="product-search" oninput="searchProducts(this.value)" placeholder="Tìm tên sản phẩm..." 
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-coffee-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-coffee-500 text-sm"></i>
+                    </div>
+                </div>
+
+                <!-- Lưới hiển thị sản phẩm -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Render động bằng JavaScript -->
+                </div>
+
+                <!-- Thông báo nếu không tìm thấy sản phẩm -->
+                <div id="no-products-msg" class="hidden text-center py-16 bg-white rounded-2xl border border-coffee-200">
+                    <i class="fa-solid fa-mug-hot text-4xl text-coffee-300 mb-3"></i>
+                    <p class="text-coffee-700 font-medium">Không tìm thấy sản phẩm phù hợp với từ khóa của bạn.</p>
+                    <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-xl bg-gold-500 text-coffee-900 font-semibold text-sm">Xem tất cả sản phẩm</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TRANG ĐẶT HÀNG / GIỎ HÀNG (CART & ORDER) -->
+        <section id="page-cart" class="page-section">
+            <div class="bg-coffee-900 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold mb-2">Giỏ Hàng & Đặt Hàng</h1>
+                    <p class="text-coffee-200 text-sm sm:text-base">Kiểm tra danh sách sản phẩm đã chọn và điều chỉnh số lượng trước khi thanh toán</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div id="cart-content-wrapper" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Danh sách sản phẩm trong giỏ (Cột trái 2/3) -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="bg-white rounded-2xl shadow-sm border border-coffee-200 overflow-hidden">
+                            <div class="p-5 border-b border-coffee-100 flex justify-between items-center bg-coffee-50">
+                                <h2 class="font-bold text-lg text-coffee-900">Sản phẩm đã chọn (<span id="cart-total-items">0</span>)</h2>
+                                <button onclick="clearCart()" id="clear-cart-btn" class="text-xs text-red-600 hover:underline font-medium hidden">
+                                    <i class="fa-solid fa-trash-can mr-1"></i> Xóa tất cả
+                                </button>
+                            </div>
+                            
+                            <!-- Container danh sách item -->
+                            <div id="cart-items-list" class="divide-y divide-coffee-100">
+                                <!-- Render bằng JS -->
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center pt-2">
+                            <button onclick="navigateTo('products')" class="text-coffee-800 hover:text-gold-600 font-semibold text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Tiếp tục chọn thêm sản phẩm
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tóm tắt đơn hàng (Cột phải 1/3) -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-2xl shadow-md border border-coffee-200 p-6 sticky top-24">
+                            <h3 class="font-serif text-xl font-bold text-coffee-900 pb-4 border-b border-coffee-100">Tóm Tắt Đơn Hàng</h3>
+                            
+                            <div class="space-y-3 py-4 text-sm">
+                                <div class="flex justify-between text-coffee-700">
+                                    <span>Tạm tính:</span>
+                                    <span id="cart-subtotal" class="font-semibold text-coffee-900">0 ₫</span>
+                                </div>
+                                <div class="flex justify-between text-coffee-700">
+                                    <span>Phí vận chuyển:</span>
+                                    <span id="cart-shipping" class="font-semibold text-coffee-900">30.000 ₫</span>
+                                </div>
+                                <div class="text-xs text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200" id="free-ship-note">
+                                    <i class="fa-solid fa-circle-info mr-1"></i> Miễn phí vận chuyển cho đơn hàng từ <strong>500.000 ₫</strong>.
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-coffee-200 flex justify-between items-center mb-6">
+                                <span class="font-bold text-base text-coffee-900">Tổng cộng:</span>
+                                <span id="cart-grand-total" class="font-serif text-2xl font-bold text-gold-600">0 ₫</span>
+                            </div>
+
+                            <button onclick="proceedToCheckout()" id="btn-go-checkout" class="w-full py-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-coffee-900 font-bold text-base shadow-lg shadow-gold-500/20 transition flex items-center justify-center gap-2">
+                                <span>Tiến Hành Thanh Toán</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TRANG THANH TOÁN (CHECKOUT) -->
+        <section id="page-checkout" class="page-section">
+            <div class="bg-coffee-900 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold mb-2">Thanh Toán Đơn Hàng</h1>
+                    <p class="text-coffee-200 text-sm sm:text-base">Vui lòng điền đầy đủ thông tin giao hàng và chọn phương thức thanh toán phù hợp</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Form thông tin giao hàng & Phương thức thanh toán (2/3) -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Thông tin người nhận -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-coffee-200 p-6 sm:p-8">
+                            <h2 class="font-serif text-xl font-bold text-coffee-900 mb-5 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-coffee-900 text-gold-400 text-xs flex items-center justify-center font-sans">1</span>
+                                Thông Tin Người Nhận Hàng
+                            </h2>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-coffee-800 mb-1.5">Họ và tên người nhận <span class="text-red-500">*</span></label>
+                                    <input type="text" id="cust-name" required placeholder="VD: Nguyễn Văn An" 
+                                           class="w-full px-4 py-3 rounded-xl border border-coffee-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-coffee-800 mb-1.5">Số điện thoại liên hệ <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="cust-phone" required placeholder="VD: 0905 123 456" 
+                                           class="w-full px-4 py-3 rounded-xl border border-coffee-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-sm font-semibold text-coffee-800 mb-1.5">Email nhận hóa đơn điện tử</label>
+                                    <input type="email" id="cust-email" placeholder="VD: khachhang@gmail.com" 
+                                           class="w-full px-4 py-3 rounded-xl border border-coffee-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-sm font-semibold text-coffee-800 mb-1.5">Địa chỉ giao hàng chi tiết <span class="text-red-500">*</span></label>
+                                    <input type="text" id="cust-address" required placeholder="Số nhà, tên đường, Phường/Xã, Quận/Huyện, Tỉnh/Thành phố" 
+                                           class="w-full px-4 py-3 rounded-xl border border-coffee-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-sm font-semibold text-coffee-800 mb-1.5">Ghi chú đơn hàng (Mức độ xay hạt, thời gian giao...)</label>
+                                    <textarea id="cust-note" rows="2" placeholder="VD: Xay sẵn pha phin giúp mình, giao giờ hành chính..." 
+                                              class="w-full px-4 py-3 rounded-xl border border-coffee-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phương thức thanh toán -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-coffee-200 p-6 sm:p-8">
+                            <h2 class="font-serif text-xl font-bold text-coffee-900 mb-5 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-coffee-900 text-gold-400 text-xs flex items-center justify-center font-sans">2</span>
+                                Phương Thức Thanh Toán
+                            </h2>
+
+                            <div class="space-y-3">
+                                <label class="flex items-center p-4 rounded-xl border-2 border-coffee-200 cursor-pointer hover:border-gold-500 transition has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/5">
+                                    <input type="radio" name="payment_method" value="Thanh toán khi nhận hàng (COD)" checked class="w-4 h-4 text-gold-600 focus:ring-gold-500">
+                                    <div class="ml-3.5 flex items-center gap-3">
+                                        <i class="fa-solid fa-money-bill-wave text-emerald-600 text-xl w-6 text-center"></i>
+                                        <div>
+                                            <span class="block font-bold text-sm text-coffee-900">Thanh toán tiền mặt khi nhận hàng (COD)</span>
+                                            <span class="block text-xs text-coffee-600">Kiểm tra hàng nguyên vẹn trước khi thanh toán cho shipper</span>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-center p-4 rounded-xl border-2 border-coffee-200 cursor-pointer hover:border-gold-500 transition has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/5">
+                                    <input type="radio" name="payment_method" value="Chuyển khoản ngân hàng (VietQR)" class="w-4 h-4 text-gold-600 focus:ring-gold-500">
+                                    <div class="ml-3.5 flex items-center gap-3">
+                                        <i class="fa-solid fa-building-columns text-blue-600 text-xl w-6 text-center"></i>
+                                        <div>
+                                            <span class="block font-bold text-sm text-coffee-900">Chuyển khoản Ngân hàng trực tuyến (VietQR)</span>
+                                            <span class="block text-xs text-coffee-600">Ngân hàng Vietcombank - CN Quy Nhơn | STK: 1029384756 - PHU LINH COFFEE</span>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-center p-4 rounded-xl border-2 border-coffee-200 cursor-pointer hover:border-gold-500 transition has-[:checked]:border-gold-500 has-[:checked]:bg-gold-500/5">
+                                    <input type="radio" name="payment_method" value="Ví điện tử MoMo / VNPay" class="w-4 h-4 text-gold-600 focus:ring-gold-500">
+                                    <div class="ml-3.5 flex items-center gap-3">
+                                        <i class="fa-solid fa-wallet text-pink-600 text-xl w-6 text-center"></i>
+                                        <div>
+                                            <span class="block font-bold text-sm text-coffee-900">Ví điện tử MoMo / ZaloPay</span>
+                                            <span class="block text-xs text-coffee-600">Quét mã QR thanh toán nhanh chóng, bảo mật tuyệt đối</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tóm tắt đơn hàng & Nút xác nhận (1/3) -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-2xl shadow-md border border-coffee-200 p-6 sticky top-24">
+                            <h3 class="font-serif text-xl font-bold text-coffee-900 pb-4 border-b border-coffee-100">Đơn Hàng Của Bạn</h3>
+                            
+                            <div id="checkout-items-summary" class="divide-y divide-coffee-100 max-h-64 overflow-y-auto my-3 pr-1">
+                                <!-- Render bằng JS -->
+                            </div>
+
+                            <div class="space-y-2.5 py-4 border-t border-coffee-100 text-sm">
+                                <div class="flex justify-between text-coffee-700">
+                                    <span>Tạm tính:</span>
+                                    <span id="checkout-subtotal" class="font-semibold text-coffee-900">0 ₫</span>
+                                </div>
+                                <div class="flex justify-between text-coffee-700">
+                                    <span>Phí giao hàng:</span>
+                                    <span id="checkout-shipping" class="font-semibold text-coffee-900">0 ₫</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-3 border-t border-coffee-200">
+                                    <span class="font-bold text-base text-coffee-900">Tổng thanh toán:</span>
+                                    <span id="checkout-total" class="font-serif text-2xl font-bold text-gold-600">0 ₫</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-coffee-900 hover:bg-coffee-800 text-gold-400 font-bold text-base shadow-lg transition flex items-center justify-center gap-2 mt-2">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Xác Nhận Đặt Hàng</span>
+                            </button>
+                            <p class="text-[11px] text-center text-coffee-500 mt-3">
+                                Bằng việc nhấn đặt hàng, bạn đồng ý với điều khoản mua bán của Phú Linh Coffee.
+                            </p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== CHÂN TRANG (FOOTER - THÔNG TIN NHÓM & MÔN HỌC) ==================== -->
+    <footer class="bg-coffee-900 text-coffee-200 border-t-4 border-gold-500 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Khối Thông Tin Học Thuật Nổi Bật (Đáp ứng 100% yêu cầu bài tập) -->
+            <div class="bg-coffee-800/80 border border-gold-500/40 rounded-2xl p-6 sm:p-8 mb-10 shadow-xl relative">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 mb-6 border-b border-coffee-700">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold-500 text-coffee-900 text-xs font-bold uppercase tracking-wider mb-2">
+                            Thông Tin Đồ Án / Bài Tập Nhóm
+                        </span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white" id="display-group-name">
+                            Nhóm Thực Hiện: Nhóm 05 - Phú Linh E-Commerce
+                        </h3>
+                    </div>
+                    <!-- Nút chỉnh sửa trực tiếp thông tin nhóm để tiện nộp bài/thuyết trình -->
+                    <button onclick="openEditGroupModal()" class="px-4 py-2 rounded-xl bg-coffee-700 hover:bg-gold-500 hover:text-coffee-900 text-gold-400 text-xs font-semibold border border-gold-500/30 transition flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Chỉnh sửa thông tin nhóm / môn học</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                    <!-- Cột 1: Danh sách thành viên -->
+                    <div class="bg-coffee-900/60 p-4 rounded-xl border border-coffee-700/70">
+                        <h4 class="font-bold text-gold-400 uppercase text-xs tracking-wider mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-users"></i> Danh Sách Thành Viên Nhóm
+                        </h4>
+                        <ul id="display-members-list" class="space-y-1.5 text-coffee-100">
+                            <li>1. <strong>Phạm Thị Thùy Trâm</strong> (Nhóm trưởng)</li>
+                            <li>2. Nguyễn Minh Khoa</li>
+                            <li>3. Trần Lê Bảo Ngọc</li>
+                            <li>4. Lê Hoàng Nam</li>
+                        </ul>
+                    </div>
+
+                    <!-- Cột 2: Môn học & Giảng viên -->
+                    <div class="bg-coffee-900/60 p-4 rounded-xl border border-coffee-700/70">
+                        <h4 class="font-bold text-gold-400 uppercase text-xs tracking-wider mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap"></i> Thông Tin Học Phần
+                        </h4>
+                        <div class="space-y-2.5 text-coffee-100">
+                            <p>
+                                <span class="text-coffee-400 block text-xs">Tên môn học:</span>
+                                <strong id="display-course-name" class="text-base text-white">Thương Mại Điện Tử & Ứng Dụng</strong>
+                            </p>
+                            <p>
+                                <span class="text-coffee-400 block text-xs">Giảng viên hướng dẫn:</span>
+                                <strong id="display-lecturer-name" class="text-base text-gold-400">ThS. Nguyễn Văn Giảng Viên</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Cột 3: Thông tin liên hệ nhóm -->
+                    <div class="bg-coffee-900/60 p-4 rounded-xl border border-coffee-700/70">
+                        <h4 class="font-bold text-gold-400 uppercase text-xs tracking-wider mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-address-book"></i> Liên Hệ Nhóm Thực Hiện
+                        </h4>
+                        <div class="space-y-2.5 text-coffee-100">
+                            <p class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-envelope text-gold-400 w-4"></i>
+                                <a id="display-group-email" href="mailto:nhom05.tmdt@student.qnu.edu.vn" class="hover:text-gold-400 underline break-all">nhom05.tmdt@student.qnu.edu.vn</a>
+                            </p>
+                            <p class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-phone text-gold-400 w-4"></i>
+                                <a id="display-group-phone" href="tel:0905123456" class="hover:text-gold-400 font-semibold">0905 123 456</a>
+                            </p>
+                            <p class="flex items-start gap-2.5 text-xs text-coffee-300 pt-1">
+                                <i class="fa-solid fa-location-dot text-gold-400 w-4 mt-0.5"></i>
+                                <span>170 An Dương Vương, TP. Quy Nhơn, Bình Định</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Quick Links -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-coffee-400 pt-4 border-t border-coffee-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-mug-hot text-gold-500"></i>
+                    <span>© 2026 <strong>Phú Linh Coffee</strong>. Website phục vụ mục đích học tập & báo cáo môn học.</span>
+                </div>
+                <div class="flex gap-5">
+                    <button onclick="navigateTo('home')" class="hover:text-gold-400 transition">Trang chủ</button>
+                    <button onclick="navigateTo('about')" class="hover:text-gold-400 transition">Giới thiệu</button>
+                    <button onclick="navigateTo('products')" class="hover:text-gold-400 transition">Sản phẩm</button>
+                    <button onclick="navigateTo('cart')" class="hover:text-gold-400 transition">Đặt hàng</button>
+                    <button onclick="navigateTo('checkout')" class="hover:text-gold-400 transition">Thanh toán</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL CHI TIẾT SẢN PHẨM ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-[fadeIn_0.25s_ease-out]">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="h-64 md:h-full bg-coffee-100 relative">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                    <span id="modal-cat-badge" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-coffee-900/85 text-gold-400 text-xs font-semibold"></span>
+                </div>
+                <div class="p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 id="modal-title" class="font-serif text-2xl font-bold text-coffee-900"></h3>
+                            <button onclick="closeProductModal()" class="text-coffee-400 hover:text-coffee-900 p-1">
+                                <i class="fa-solid fa-xmark text-xl"></i>
+                            </button>
+                        </div>
+                        <p id="modal-price" class="text-2xl font-bold text-gold-600 mt-2 mb-4"></p>
+                        <div class="text-xs text-coffee-600 space-y-1 mb-4 bg-coffee-50 p-3 rounded-xl border border-coffee-100">
+                            <p><i class="fa-solid fa-weight-hanging w-5 text-gold-600"></i> Quy cách: <strong id="modal-weight"></strong></p>
+                            <p><i class="fa-solid fa-location-dot w-5 text-gold-600"></i> Xuất xứ: <strong id="modal-origin"></strong></p>
+                        </div>
+                        <p id="modal-desc" class="text-sm text-coffee-700 leading-relaxed mb-6"></p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button id="modal-add-btn" class="flex-1 py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-coffee-900 font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Thêm Vào Giỏ Hàng</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CHỈNH SỬA THÔNG TIN NHÓM / MÔN HỌC ==================== -->
+    <div id="edit-group-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+            <div class="flex justify-between items-center pb-4 border-b border-coffee-100 mb-5">
+                <h3 class="font-serif text-xl font-bold text-coffee-900">Cập Nhật Thông Tin Nhóm & Môn Học</h3>
+                <button onclick="closeEditGroupModal()" class="text-coffee-400 hover:text-coffee-900">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="saveGroupInfo(event)" class="space-y-4 text-sm">
+                <div>
+                    <label class="block font-semibold text-coffee-800 mb-1">Tên nhóm thực hiện</label>
+                    <input type="text" id="input-group-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-coffee-300 focus:border-gold-500 outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold text-coffee-800 mb-1">Danh sách thành viên (Mỗi thành viên 1 dòng)</label>
+                    <textarea id="input-members" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-coffee-300 focus:border-gold-500 outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-coffee-800 mb-1">Tên môn học</label>
+                        <input type="text" id="input-course-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-coffee-300 focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-coffee-800 mb-1">Giảng viên hướng dẫn</label>
+                        <input type="text" id="input-lecturer-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-coffee-300 focus:border-gold-500 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-coffee-800 mb-1">Email liên hệ nhóm</label>
+                        <input type="email" id="input-group-email" required class="w-full px-3.5 py-2.5 rounded-xl border border-coffee-300 focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-coffee-800 mb-1">Số điện thoại liên hệ</label>
+                        <input type="text" id="input-group-phone" required class="w-full px-3.5 py-2.5 rounded-xl border border-coffee-300 focus:border-gold-500 outline-none">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-coffee-100">
+                    <button type="button" onclick="closeEditGroupModal()" class="px-4 py-2.5 rounded-xl bg-coffee-100 text-coffee-800 font-semibold">Hủy</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-coffee-900 font-bold">Lưu Thông Tin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL HÓA ĐƠN ĐẶT HÀNG THÀNH CÔNG ==================== -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-coffee-900 mb-2">Đặt Hàng Thành Công!</h3>
+            <p class="text-sm text-coffee-600 mb-5">Cảm ơn bạn đã tin tưởng lựa chọn <strong>Phú Linh Coffee</strong>. Đơn hàng của bạn đang được xưởng rang chuẩn bị.</p>
+            
+            <div id="receipt-details" class="bg-coffee-50 rounded-xl p-4 text-left text-xs space-y-2 border border-coffee-200 mb-6">
+                <!-- Chi tiết hóa đơn render bằng JS -->
+            </div>
+
+            <button onclick="closeSuccessModal()" class="w-full py-3.5 rounded-xl bg-coffee-900 hover:bg-coffee-800 text-gold-400 font-bold text-sm transition">
+                Quay Về Trang Chủ
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. DỮ LIỆU 16 SẢN PHẨM THUỘC 3 DANH MỤC (Đáp ứng yêu cầu tối thiểu 3 danh mục, 15 sản phẩm)
+        const productsData = [
+            // DANH MỤC 1: CÀ PHÊ HẠT RANG XAY (6 sản phẩm)
+            {
+                id: 1,
+                name: "Arabica Cầu Đất Rang Mộc",
+                category: "hat-rang-xay",
+                categoryName: "Cà phê Hạt Rang Xay",
+                price: 245000,
+                weight: "Túi 500g",
+                origin: "Cầu Đất, Đà Lạt",
+                featured: true,
+                image: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80",
+                description: "100% hạt Arabica Bourbon vùng Cầu Đất độ cao 1.650m. Hương thơm hoa trái cây thanh tao, vị chua thanh quyến rũ cùng hậu ngọt sâu lắng, phù hợp pha máy Espresso và Pour Over."
+            },
+            {
+                id: 2,
+                name: "Robusta Honey Gia Lai Thượng Hạng",
+                category: "hat-rang-xay",
+                categoryName: "Cà phê Hạt Rang Xay",
+                price: 185000,
+                weight: "Túi 500g",
+                origin: "Chư Prông, Gia Lai",
+                featured: true,
+                image: "https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=600&q=80",
+                description: "Chế biến theo phương pháp Honey giữ lại lớp mật ngọt tự nhiên quanh nhân hạt. Vị đậm đà, hàm lượng caffeine cao, lớp crema dày mịn màu cánh gián bắt mắt."
+            },
+            {
+                id: 3,
+                name: "Phú Linh Signature Blend (70/30)",
+                category: "hat-rang-xay",
+                categoryName: "Cà phê Hạt Rang Xay",
+                price: 215000,
+                weight: "Túi 500g",
+                origin: "Tây Nguyên - Quy Nhơn",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=600&q=80",
+                description: "Công thức phối trộn độc quyền của Phú Linh Coffee giữa 70% Robusta Honey và 30% Arabica Cầu Đất. Cân bằng hoàn hảo giữa độ đậm truyền thống và hương thơm hiện đại."
+            },
+            {
+                id: 4,
+                name: "Culi Robusta Đắk Lắk Đậm Vị",
+                category: "hat-rang-xay",
+                categoryName: "Cà phê Hạt Rang Xay",
+                price: 205000,
+                weight: "Túi 500g",
+                origin: "Buôn Ma Thuột, Đắk Lắk",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=600&q=80",
+                description: "Những hạt Culi (Peaberry) tròn trịa duy nhất trong một trái cà phê, tích tụ tinh túy dưỡng chất. Mang lại hương vị mạnh mẽ, sảng khoái tức thì cho người sành cà phê."
+            },
+            {
+                id: 5,
+                name: "Espresso Ý Chuẩn Vị Phố Biển",
+                category: "hat-rang-xay",
+                categoryName: "Cà phê Hạt Rang Xay",
+                price: 230000,
+                weight: "Túi 500g",
+                origin: "Lâm Đồng & Đắk Nông",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
+                description: "Hồ sơ rang Medium-Dark chuyên biệt dành cho máy pha Espresso, Americano, Latte. Nốt hương sô-cô-la đen, hạt dẻ nướng và caramel ngọt ngào."
+            },
+            {
+                id: 6,
+                name: "Moka Cầu Đất Quý Tộc",
+                category: "hat-rang-xay",
+                categoryName: "Cà phê Hạt Rang Xay",
+                price: 295000,
+                weight: "Túi 500g",
+                origin: "Cầu Đất, Lâm Đồng",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80",
+                description: "Dòng cà phê Moka quý hiếm mệnh danh là 'Nữ hoàng cà phê'. Hương thơm nồng nàn lan tỏa ngay khi mở túi, vị thanh thoát sang trọng khó cưỡng."
+            },
+
+            // DANH MỤC 2: CÀ PHÊ PHIN TRUYỀN THỐNG (5 sản phẩm)
+            {
+                id: 7,
+                name: "Cà Phê Phin Truyền Thống Gu Xứ Nẫu",
+                category: "phin-truyen-thong",
+                categoryName: "Cà phê Phin Truyền Thống",
+                price: 165000,
+                weight: "Túi 500g (Xay sẵn)",
+                origin: "Xưởng rang Quy Nhơn",
+                featured: true,
+                image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
+                description: "Xay ở kích thước chuẩn cho phin nhôm truyền thống Việt Nam. Từng giọt cà phê sánh quyện, màu nâu cánh gián đậm, cực kỳ hợp khi pha cùng sữa đặc."
+            },
+            {
+                id: 8,
+                name: "Cà Phê Phin Sáng Tạo Số 1",
+                category: "phin-truyen-thong",
+                categoryName: "Cà phê Phin Truyền Thống",
+                price: 155000,
+                weight: "Túi 500g (Xay sẵn)",
+                origin: "Tây Nguyên",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80",
+                description: "Sự kết hợp hài hòa giữa hạt Robusta chín cây và một chút bơ thực vật cao cấp giúp dậy mùi thơm nức mũi mỗi buổi sáng thức dậy."
+            },
+            {
+                id: 9,
+                name: "Cà Phê Phin Đậm Đà Cà Phê Sữa Đá",
+                category: "phin-truyen-thong",
+                categoryName: "Cà phê Phin Truyền Thống",
+                price: 175000,
+                weight: "Túi 500g (Xay sẵn)",
+                origin: "Gia Lai - Bình Định",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80",
+                description: "Thiết kế riêng cho ly cà phê sữa đá Sài Gòn - Quy Nhơn. Khi tan đá vẫn giữ nguyên độ đậm đà, béo ngậy mà không hề bị nhạt vị."
+            },
+            {
+                id: 10,
+                name: "Cà Phê Túi Lọc Drip Bag Tiện Lợi",
+                category: "phin-truyen-thong",
+                categoryName: "Cà phê Phin Truyền Thống",
+                price: 135000,
+                weight: "Hộp 10 gói x 15g",
+                origin: "Phú Linh Coffee",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80",
+                description: "Giải pháp thưởng thức cà phê rang xay nguyên chất mọi lúc mọi nơi: văn phòng, du lịch, công tác. Chỉ cần chế nước sôi trong 2 phút là có ngay ly cà phê chuẩn vị."
+            },
+            {
+                id: 11,
+                name: "Bộ Phin Nhôm Cao Cấp & Cà Phê 250g",
+                category: "phin-truyen-thong",
+                categoryName: "Cà phê Phin Truyền Thống",
+                price: 190000,
+                weight: "Combo Phin + 250g",
+                origin: "Việt Nam",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1521302080334-4bebac2763a6?auto=format&fit=crop&w=600&q=80",
+                description: "Combo quà tặng tinh tế gồm 01 phin nhôm anode vàng đồng khắc logo Phú Linh và 01 gói cà phê phin nguyên chất 250g."
+            },
+
+            // DANH MỤC 3: TRÀ & ĐẶC SẢN KÈM THEO (5 sản phẩm)
+            {
+                id: 12,
+                name: "Trà Sâm Dứa Hoa Lài Bảo Lộc",
+                category: "tra-dac-san",
+                categoryName: "Trà & Đặc Sản Kèm Theo",
+                price: 95000,
+                weight: "Túi 300g",
+                origin: "Bảo Lộc, Lâm Đồng",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80",
+                description: "Thức uống trà đá giải nhiệt không thể thiếu bên cạnh ly cà phê tại các quán cà phê Quy Nhơn. Hương lá dứa tự nhiên hòa quyện hoa lài thơm mát."
+            },
+            {
+                id: 13,
+                name: "Bánh Ít Lá Gai Đặc Sản Bình Định",
+                category: "tra-dac-san",
+                categoryName: "Trà & Đặc Sản Kèm Theo",
+                price: 85000,
+                weight: "Hộp 10 bánh",
+                origin: "Tuy Phước, Bình Định",
+                featured: true,
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
+                description: "Đặc sản trứ danh đất võ Bình Định. Vỏ bánh dẻo mịn từ nếp ngự và lá gai, nhân đậu xanh dừa bùi béo, nhâm nhi cùng tách trà nóng hoặc cà phê đen cực kỳ hợp vị."
+            },
+            {
+                id: 14,
+                name: "Hạt Điều Rang Muối Vỏ Lụa",
+                category: "tra-dac-san",
+                categoryName: "Trà & Đặc Sản Kèm Theo",
+                price: 160000,
+                weight: "Hũ 500g",
+                origin: "Bình Phước - Quy Nhơn",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1536591375667-f3800a442498?auto=format&fit=crop&w=600&q=80",
+                description: "Hạt điều loại A size lớn, rang củi truyền thống giữ trọn độ giòn rụm, vị mặn nhẹ hài hòa và vị béo bùi tự nhiên, làm món ăn vặt lành mạnh khi thưởng thức cà phê."
+            },
+            {
+                id: 15,
+                name: "Bánh Hồng Tam Quan Dẻo Thơm",
+                category: "tra-dac-san",
+                categoryName: "Trà & Đặc Sản Kèm Theo",
+                price: 75000,
+                weight: "Hộp 500g",
+                origin: "Hoài Nhơn, Bình Định",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80",
+                description: "Bánh hồng truyền thống vùng đất dừa Tam Quan. Sợi dừa non giòn sần sật hòa quyện cùng bột nếp dẻo thơm, vị ngọt thanh tự nhiên."
+            },
+            {
+                id: 16,
+                name: "Trà Oolong Tứ Quý Cao Nguyên",
+                category: "tra-dac-san",
+                categoryName: "Trà & Đặc Sản Kèm Theo",
+                price: 180000,
+                weight: "Hộp thiếc 250g",
+                origin: "Lâm Đồng",
+                featured: false,
+                image: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80",
+                description: "Những búp trà Oolong vo viên tròn đều, nước trà vàng xanh sóng sánh, hương thơm lan nhẹ nhàng và hậu vị ngọt thanh kéo dài."
+            }
+        ];
+
+        // 2. QUẢN LÝ TRẠNG THÁI (STATE)
+        let cart = JSON.parse(localStorage.getItem('phulinh_cart')) || [
+            // Mặc định thêm sẵn 1 sản phẩm mẫu để khi giảng viên/người dùng vào xem giỏ hàng thấy sinh động ngay
+            { id: 1, quantity: 1 },
+            { id: 7, quantity: 2 }
+        ];
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        // 3. ĐIỀU HƯỚNG GIỮA 5 TRANG (SPA NAVIGATION)
+        function navigateTo(pageId) {
+            // Ẩn tất cả các section
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // Hiển thị section được chọn
+            const targetSection = document.getElementById(`page-${pageId}`);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Cập nhật trạng thái active trên thanh điều hướng
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeNav = document.getElementById(`nav-${pageId}`);
+            if (activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            // Render lại dữ liệu tương ứng nếu vào trang Giỏ hàng hoặc Thanh toán
+            if (pageId === 'cart') {
+                renderCartPage();
+            } else if (pageId === 'checkout') {
+                renderCheckoutPage();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Format tiền tệ VNĐ
+        function formatVND(amount) {
+            return amount.toLocaleString('vi-VN') + ' ₫';
+        }
+
+        // 4. RENDER SẢN PHẨM (TRANG CHỦ & TRANG SẢN PHẨM)
+        function createProductCardHTML(product) {
+            return `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-coffee-100 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-coffee-100 cursor-pointer" onclick="openProductModal(${product.id})">
+                            <img src="${product.image}" 
+                                 onerror="this.src='https://placehold.co/600x400/4a2c2a/ffffff?text=${encodeURIComponent(product.name)}'"
+                                 alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-coffee-900/85 backdrop-blur-sm text-gold-400 text-[11px] font-semibold">
+                                ${product.categoryName}
+                            </span>
+                            <button onclick="event.stopPropagation(); openProductModal(${product.id})" 
+                                    class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-gold-500 text-coffee-900 flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition" title="Xem chi tiết">
+                                <i class="fa-solid fa-eye text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="p-5 pb-3">
+                            <div class="text-xs text-coffee-500 mb-1 flex justify-between">
+                                <span>${product.weight}</span>
+                                <span><i class="fa-solid fa-location-dot text-gold-600 mr-1"></i>${product.origin}</span>
+                            </div>
+                            <h3 onclick="openProductModal(${product.id})" class="font-serif text-lg font-bold text-coffee-900 hover:text-gold-600 cursor-pointer transition line-clamp-1 mb-2" title="${product.name}">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-coffee-600 line-clamp-2 leading-relaxed mb-3">
+                                ${product.description}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 border-t border-coffee-50 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-[11px] text-coffee-500">Giá bán:</span>
+                            <span class="font-bold text-lg text-gold-600">${formatVND(product.price)}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id})" 
+                                class="px-3.5 py-2.5 rounded-xl bg-coffee-900 hover:bg-gold-500 text-white hover:text-coffee-900 font-semibold text-xs transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Thêm vào giỏ</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFeaturedProducts() {
+            const container = document.getElementById('home-featured-grid');
+            const featured = productsData.filter(p => p.featured).slice(0, 4);
+            container.innerHTML = featured.map(createProductCardHTML).join('');
+        }
+
+        function renderProductsPage() {
+            const container = document.getElementById('products-grid');
+            const noMsg = document.getElementById('no-products-msg');
+
+            let filtered = productsData;
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+            if (currentSearch.trim() !== '') {
+                const kw = currentSearch.toLowerCase().trim();
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(kw) || 
+                    p.description.toLowerCase().includes(kw) ||
+                    p.categoryName.toLowerCase().includes(kw)
+                );
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                noMsg.classList.remove('hidden');
+            } else {
+                noMsg.classList.add('hidden');
+                container.innerHTML = filtered.map(createProductCardHTML).join('');
+            }
+        }
+
+        function filterProducts(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove('bg-coffee-100', 'text-coffee-800');
+                    btn.classList.add('bg-coffee-900', 'text-white');
+                } else {
+                    btn.classList.add('bg-coffee-100', 'text-coffee-800');
+                    btn.classList.remove('bg-coffee-900', 'text-white');
+                }
+            });
+            renderProductsPage();
+        }
+
+        function filterAndGoProducts(cat) {
+            navigateTo('products');
+            filterProducts(cat);
+        }
+
+        function searchProducts(val) {
+            currentSearch = val;
+            renderProductsPage();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            currentSearch = '';
+            document.getElementById('product-search').value = '';
+            filterProducts('all');
+        }
+
+        // 5. MODAL CHI TIẾT SẢN PHẨM
+        function openProductModal(id) {
+            const product = productsData.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-cat-badge').textContent = product.categoryName;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatVND(product.price);
+            document.getElementById('modal-weight').textContent = product.weight;
+            document.getElementById('modal-origin').textContent = product.origin;
+            document.getElementById('modal-desc').textContent = product.description;
+
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeProductModal();
+            };
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // 6. QUẢN LÝ GIỎ HÀNG & ĐẶT HÀNG
+        function saveCart() {
+            localStorage.setItem('phulinh_cart', JSON.stringify(cart));
+            updateCartBadges();
+        }
+
+        function updateCartBadges() {
+            const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('nav-cart-badge').textContent = totalQty;
+            document.getElementById('mobile-cart-badge').textContent = totalQty;
+        }
+
+        function addToCart(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id: productId, quantity: 1 });
+            }
+
+            saveCart();
+            showToast(`Đã thêm "${product.name}" vào giỏ hàng!`);
+        }
+
+        function updateQuantity(productId, delta) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].quantity += delta;
+            if (cart[itemIndex].quantity <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+            saveCart();
+            renderCartPage();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            renderCartPage();
+            showToast("Đã xóa sản phẩm khỏi giỏ hàng.");
+        }
+
+        function clearCart() {
+            cart = [];
+            saveCart();
+            renderCartPage();
+            showToast("Đã làm trống giỏ hàng.");
+        }
+
+        function calculateCartTotals() {
+            let subtotal = 0;
+            let totalItems = 0;
+
+            cart.forEach(item => {
+                const product = productsData.find(p => p.id === item.id);
+                if (product) {
+                    subtotal += product.price * item.quantity;
+                    totalItems += item.quantity;
+                }
+            });
+
+            // Miễn phí ship nếu đơn >= 500.000đ hoặc giỏ hàng trống
+            const shipping = (subtotal === 0 || subtotal >= 500000) ? 0 : 30000;
+            const grandTotal = subtotal + shipping;
+
+            return { subtotal, shipping, grandTotal, totalItems };
+        }
+
+        function renderCartPage() {
+            const listContainer = document.getElementById('cart-items-list');
+            const clearBtn = document.getElementById('clear-cart-btn');
+            const { subtotal, shipping, grandTotal, totalItems } = calculateCartTotals();
+
+            document.getElementById('cart-total-items').textContent = totalItems;
+            document.getElementById('cart-subtotal').textContent = formatVND(subtotal);
+            document.getElementById('cart-shipping').textContent = shipping === 0 && subtotal > 0 ? 'Miễn phí (0 ₫)' : formatVND(shipping);
+            document.getElementById('cart-grand-total').textContent = formatVND(grandTotal);
+
+            if (cart.length === 0) {
+                clearBtn.classList.add('hidden');
+                listContainer.innerHTML = `
+                    <div class="p-12 text-center">
+                        <div class="w-16 h-16 rounded-full bg-coffee-100 text-coffee-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <h3 class="font-bold text-coffee-900 mb-1">Giỏ hàng của bạn đang trống</h3>
+                        <p class="text-sm text-coffee-600 mb-5">Hãy chọn những gói cà phê rang xay thơm ngon hoặc đặc sản Quy Nhơn nhé!</p>
+                        <button onclick="navigateTo('products')" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-coffee-900 font-bold text-sm transition">
+                            Khám Phá Sản Phẩm Ngay
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            listContainer.innerHTML = cart.map(item => {
+                const product = productsData.find(p => p.id === item.id);
+                if (!product) return '';
+                const lineTotal = product.price * item.quantity;
+
+                return `
+                    <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <img src="${product.image}" alt="${product.name}" class="w-20 h-20 rounded-xl object-cover border border-coffee-200 shrink-0">
+                            <div>
+                                <span class="text-[11px] font-semibold text-gold-600 uppercase">${product.categoryName}</span>
+                                <h4 class="font-bold text-coffee-900 text-base">${product.name}</h4>
+                                <p class="text-xs text-coffee-500">${product.weight} • Đơn giá: ${formatVND(product.price)}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between w-full sm:w-auto gap-5 pt-2 sm:pt-0 border-t sm:border-t-0 border-coffee-100">
+                            <!-- Bộ tăng giảm số lượng -->
+                            <div class="flex items-center border border-coffee-300 rounded-xl overflow-hidden bg-coffee-50">
+                                <button onclick="updateQuantity(${product.id}, -1)" class="px-3 py-1.5 hover:bg-coffee-200 text-coffee-900 font-bold transition">-</button>
+                                <span class="px-3.5 py-1.5 text-sm font-bold text-coffee-900 bg-white">${item.quantity}</span>
+                                <button onclick="updateQuantity(${product.id}, 1)" class="px-3 py-1.5 hover:bg-coffee-200 text-coffee-900 font-bold transition">+</button>
+                            </div>
+
+                            <div class="text-right min-w-[100px]">
+                                <span class="block font-bold text-coffee-900 text-sm sm:text-base">${formatVND(lineTotal)}</span>
+                            </div>
+
+                            <button onclick="removeFromCart(${product.id})" class="text-coffee-400 hover:text-red-600 p-2 transition" title="Xóa sản phẩm">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showToast("Giỏ hàng đang trống! Vui lòng chọn sản phẩm trước khi thanh toán.", "warning");
+                navigateTo('products');
+                return;
+            }
+            navigateTo('checkout');
+        }
+
+        // 7. TRANG THANH TOÁN (CHECKOUT)
+        function renderCheckoutPage() {
+            const summaryContainer = document.getElementById('checkout-items-summary');
+            const { subtotal, shipping, grandTotal } = calculateCartTotals();
+
+            document.getElementById('checkout-subtotal').textContent = formatVND(subtotal);
+            document.getElementById('checkout-shipping').textContent = shipping === 0 && subtotal > 0 ? 'Miễn phí' : formatVND(shipping);
+            document.getElementById('checkout-total').textContent = formatVND(grandTotal);
+
+            if (cart.length === 0) {
+                summaryContainer.innerHTML = `<p class="text-sm text-coffee-500 py-4 text-center">Chưa có sản phẩm nào trong đơn hàng.</p>`;
+                return;
+            }
+
+            summaryContainer.innerHTML = cart.map(item => {
+                const product = productsData.find(p => p.id === item.id);
+                if (!product) return '';
+                return `
+                    <div class="py-2.5 flex justify-between items-center gap-3 text-sm">
+                        <div class="flex-1">
+                            <span class="font-semibold text-coffee-900 block line-clamp-1">${product.name}</span>
+                            <span class="text-xs text-coffee-500">Số lượng: x${item.quantity}</span>
+                        </div>
+                        <span class="font-bold text-coffee-800 shrink-0">${formatVND(product.price * item.quantity)}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleCheckoutSubmit(event) {
+            event.preventDefault();
+            if (cart.length === 0) {
+                showToast("Vui lòng chọn ít nhất 1 sản phẩm để đặt hàng!", "warning");
+                navigateTo('products');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
+            const { grandTotal } = calculateCartTotals();
+            const orderCode = 'PL' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('receipt-details').innerHTML = `
+                <div class="flex justify-between"><span class="text-coffee-500">Mã đơn hàng:</span> <strong class="text-coffee-900">#${orderCode}</strong></div>
+                <div class="flex justify-between"><span class="text-coffee-500">Khách hàng:</span> <strong class="text-coffee-900">${name}</strong></div>
+                <div class="flex justify-between"><span class="text-coffee-500">Điện thoại:</span> <strong class="text-coffee-900">${phone}</strong></div>
+                <div><span class="text-coffee-500 block">Địa chỉ giao:</span> <strong class="text-coffee-900">${address}</strong></div>
+                <div class="flex justify-between"><span class="text-coffee-500">Thanh toán:</span> <strong class="text-coffee-900">${paymentMethod}</strong></div>
+                <div class="flex justify-between pt-2 border-t border-coffee-200 text-sm">
+                    <span class="font-bold text-coffee-900">Tổng thanh toán:</span> 
+                    <strong class="text-gold-600">${formatVND(grandTotal)}</strong>
+                </div>
+            `;
+
+            // Xóa giỏ hàng sau khi đặt thành công
+            cart = [];
+            saveCart();
+            document.getElementById('checkout-form').reset();
+            document.getElementById('order-success-modal').classList.remove('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('order-success-modal').classList.add('hidden');
+            navigateTo('home');
+        }
+
+        // 8. CHỈNH SỬA THÔNG TIN NHÓM & MÔN HỌC TRỰC TIẾP TRÊN FOOTER
+        const defaultGroupInfo = {
+            groupName: "Nhóm Thực Hiện: Nhóm 05 - Phú Linh E-Commerce",
+            members: [
+                "1. Phạm Thị Thùy Trâm (Nhóm trưởng)",
+                "2. Nguyễn Minh Khoa",
+                "3. Trần Lê Bảo Ngọc",
+                "4. Lê Hoàng Nam"
+            ],
+            courseName: "Thương Mại Điện Tử & Ứng Dụng",
+            lecturerName: "ThS. Nguyễn Văn Giảng Viên",
+            email: "nhom05.tmdt@student.qnu.edu.vn",
+            phone: "0905 123 456"
+        };
+
+        let groupInfo = JSON.parse(localStorage.getItem('phulinh_group_info')) || defaultGroupInfo;
+
+        function renderGroupInfo() {
+            document.getElementById('display-group-name').textContent = groupInfo.groupName;
+            document.getElementById('display-members-list').innerHTML = groupInfo.members
+                .map(m => `<li>${m}</li>`).join('');
+            document.getElementById('display-course-name').textContent = groupInfo.courseName;
+            document.getElementById('display-lecturer-name').textContent = groupInfo.lecturerName;
+            
+            const emailEl = document.getElementById('display-group-email');
+            emailEl.textContent = groupInfo.email;
+            emailEl.href = `mailto:${groupInfo.email}`;
+
+            const phoneEl = document.getElementById('display-group-phone');
+            phoneEl.textContent = groupInfo.phone;
+            phoneEl.href = `tel:${groupInfo.phone.replace(/\s+/g, '')}`;
+        }
+
+        function openEditGroupModal() {
+            document.getElementById('input-group-name').value = groupInfo.groupName;
+            document.getElementById('input-members').value = groupInfo.members.join('\n');
+            document.getElementById('input-course-name').value = groupInfo.courseName;
+            document.getElementById('input-lecturer-name').value = groupInfo.lecturerName;
+            document.getElementById('input-group-email').value = groupInfo.email;
+            document.getElementById('input-group-phone').value = groupInfo.phone;
+            document.getElementById('edit-group-modal').classList.remove('hidden');
+        }
+
+        function closeEditGroupModal() {
+            document.getElementById('edit-group-modal').classList.add('hidden');
+        }
+
+        function saveGroupInfo(e) {
+            e.preventDefault();
+            groupInfo = {
+                groupName: document.getElementById('input-group-name').value.trim(),
+                members: document.getElementById('input-members').value.split('\n').map(s => s.trim()).filter(Boolean),
+                courseName: document.getElementById('input-course-name').value.trim(),
+                lecturerName: document.getElementById('input-lecturer-name').value.trim(),
+                email: document.getElementById('input-group-email').value.trim(),
+                phone: document.getElementById('input-group-phone').value.trim()
+            };
+            localStorage.setItem('phulinh_group_info', JSON.stringify(groupInfo));
+            renderGroupInfo();
+            closeEditGroupModal();
+            showToast("Đã cập nhật thông tin nhóm & môn học thành công!");
+        }
+
+        // 9. THÔNG BÁO TOAST
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'warning' ? 'bg-amber-600' : 'bg-coffee-900 border border-gold-500/50';
+            const icon = type === 'warning' ? 'fa-circle-exclamation text-white' : 'fa-circle-check text-gold-400';
+
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // 10. KHỞI TẠO ỨNG DỤNG KHI TẢI TRANG
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFeaturedProducts();
+            renderProductsPage();
+            updateCartBadges();
+            renderGroupInfo();
+        });
+    </script>
+</body>
+</html>
